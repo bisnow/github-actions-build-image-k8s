@@ -103,7 +103,7 @@ jobs:
       build_container: ${{ steps.filter.outputs.build_container }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
       
@@ -133,10 +133,10 @@ jobs:
     if: needs.check-for-build-changes.outputs.build_container == 'true'
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Build and Push Image to ECR (${{ env.TAG }})
-        uses: bisnow/github-actions-build-and-push-image@v2.2
+        uses: bisnow/github-actions-build-and-push-image@v2
         with:
           aws-account: ${{ inputs.aws-account }}
           platforms: ${{ inputs.platforms }}
@@ -156,7 +156,7 @@ jobs:
     if: needs.build-and-push.result == 'success' && needs.build-and-push.result != 'skipped'
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       
       - name: Update manifest image to ${{ env.TAG }}
         run: |
@@ -205,7 +205,7 @@ jobs:
   #   if: always() && needs.check-for-build-changes.outputs.build_container == 'true' && needs.update-image-tag.result == 'success'
   #   steps:
   #     - name: Checkout Repository
-  #       uses: actions/checkout@v4
+  #       uses: actions/checkout@v6
   #       with:
   #         fetch-depth: 0
       
