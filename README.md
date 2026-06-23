@@ -177,8 +177,8 @@ Images are tagged with the pattern: `dev-{run_number}` where `run_number` is the
 ## Dependencies
 
 This workflow depends on:
-- `bisnow/github-actions-build-and-push-image@v2.2` (with built-in FluxUI support)
-- `actions/checkout@v4`
+- `bisnow/github-actions-build-and-push-image@v2` (with built-in FluxUI support)
+- `actions/checkout@v6`
 
 ### Previous Dependencies (No Longer Required)
 - `php-actions/composer@v6` - Composer installation is now handled by the build action
